@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김정윤의 포트폴리오</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* * [디자인 설정 영역] 
+         * 이 부분은 수정하지 않으셔도 됩니다. 디자인 스타일을 담당합니다.
+         */
+        :root {
+            --bg-color: #fdfcf8;
+            --text-color: #333333;
+            --text-light: #666666;
+            --primary-yellow: #FFD54F;
+            --accent-yellow: #FFC107;
+            --pastel-blue: #E3F2FD;
+            --pastel-pink: #FCE4EC;
+            --pastel-green: #E8F5E9;
+            --pastel-purple: #F3E5F5;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            --border-radius: 16px;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Noto Sans KR', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3, h4, h5 { font-family: 'Poppins', sans-serif; font-weight: 700; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        section { padding: 100px 20px; max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 60px; position: relative; display: inline-block; left: 50%; transform: translateX(-50%); }
+        .section-title::after { content: ''; position: absolute; width: 120%; height: 15px; background-color: var(--primary-yellow); bottom: 5px; left: -10%; z-index: -1; opacity: 0.6; border-radius: 10px; }
+
+        /* 헤더 */
+        header { position: fixed; top: 0; left: 0; width: 100%; padding: 20px 50px; display: flex; justify-content: space-between; align-items: center; background-color: rgba(253, 252, 248, 0.95); backdrop-filter: blur(10px); z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .logo { font-size: 1.5rem; font-weight: 800; }
+        .logo span { color: var(--accent-yellow); }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a:hover { color: var(--accent-yellow); }
+        .menu-toggle { display: none; font-size: 1.5rem; cursor: pointer; }
+
+        /* 홈 */
+        #home { height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; background: linear-gradient(135deg, var(--bg-color) 0%, var(--pastel-blue) 100%); padding-top: 80px; }
+        .hero-content { max-width: 800px; animation: fadeIn 1.5s ease-out; }
+        .profile-img { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; border: 5px solid var(--white); box-shadow: var(--shadow); margin-bottom: 30px; background-color: #eee; }
+        .hero-content h1 { font-size: 3.5rem; margin-bottom: 20px; line-height: 1.2; }
+        .btn { display: inline-block; padding: 12px 30px; background-color: var(--primary-yellow); color: var(--text-color); border-radius: 30px; font-weight: 700; transition: var(--transition); box-shadow: 0 4px 15px rgba(255, 213, 79, 0.4); }
+        .btn:hover { transform: translateY(-3px); background-color: var(--accent-yellow); }
+
+        /* 타임라인 */
+        .timeline-container { position: relative; max-width: 1000px; margin: 0 auto; }
+        .timeline-container::after { content: ''; position: absolute; width: 4px; background-color: var(--primary-yellow); top: 0; bottom: 0; left: 50%; margin-left: -2px; border-radius: 2px; }
+        .timeline-item { padding: 10px 40px; position: relative; width: 50%; box-sizing: border-box; opacity: 0; transform: translateY(50px); transition: all 0.6s ease-out; }
+        .timeline-item.visible { opacity: 1; transform: translateY(0); }
+        .timeline-item.left { left: 0; }
+        .timeline-item.right { left: 50%; }
+        .timeline-item::after { content: ''; position: absolute; width: 20px; height: 20px; right: -10px; background-color: var(--white); border: 4px solid var(--accent-yellow); top: 20px; border-radius: 50%; z-index: 1; }
+        .timeline-item.right::after { left: -10px; }
+        .timeline-content { padding: 20px; background-color: var(--white); border-radius: var(--border-radius); box-shadow: var(--shadow); }
+        .date { font-weight: 700; color: var(--accent-yellow); margin-bottom: 10px; display: block; }
+
+        /* 갤러리 */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+        .gallery-item { position: relative; border-radius: var(--border-radius); overflow: hidden; aspect-ratio: 1/1; cursor: pointer; box-shadow: var(--shadow); opacity: 0; transform: scale(0.9); transition: all 0.5s ease; background-color: #eee; }
+        .gallery-item.visible { opacity: 1; transform: scale(1); }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); color: white; display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s ease; }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+        /* 프로젝트 */
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .project-card { background: var(--white); border-radius: var(--border-radius); overflow: hidden; box-shadow: var(--shadow); opacity: 0; transform: translateY(30px); transition: var(--transition); }
+        .project-card.visible { opacity: 1; transform: translateY(0); }
+        .project-card:hover { transform: translateY(-10px); }
+        .project-header { height: 150px; background-color: var(--pastel-green); display: flex; align-items: center; justify-content: center; font-size: 3rem; color: rgba(255,255,255,0.5); }
+        .project-body { padding: 25px; }
+        .project-role { display: inline-block; background: var(--pastel-blue); padding: 4px 10px; border-radius: 5px; font-size: 0.8rem; margin-bottom: 10px; font-weight: 600; }
+
+        /* 버킷리스트 */
+        .bucket-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .bucket-item { background: var(--white); padding: 20px; border-radius: var(--border-radius); display: flex; align-items: center; gap: 15px; box-shadow: var(--shadow); border-left: 5px solid #ddd; transition: var(--transition); opacity: 0; transform: translateX(-20px); }
+        .bucket-item.visible { opacity: 1; transform: translateX(0); }
+        .bucket-item.achieved { border-left-color: var(--accent-yellow); background-color: #fffde7; }
+        .bucket-icon { font-size: 1.5rem; color: #ddd; }
+        .bucket-item.achieved .bucket-icon { color: var(--accent-yellow); }
+
+        /* 컨택트 */
+        .contact-container { display: flex; flex-wrap: wrap; gap: 40px; background: var(--white); padding: 50px; border-radius: var(--border-radius); box-shadow: var(--shadow); }
+        .contact-info, .contact-form { flex: 1; min-width: 300px; }
+        .contact-item { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
+        input, textarea { width: 100%; padding: 15px; border: 2px solid #eee; border-radius: 10px; margin-bottom: 20px; }
+        
+        /* 모달 */
+        .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); justify-content: center; align-items: center; flex-direction: column; }
+        .modal img { max-width: 90%; max-height: 80vh; border-radius: 10px; }
+        .close-modal { position: absolute; top: 20px; right: 30px; color: white; font-size: 40px; cursor: pointer; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .menu-toggle { display: block; }
+            .nav-links { position: fixed; top: 70px; right: -100%; background: white; height: 100vh; width: 200px; flex-direction: column; padding: 30px; transition: 0.3s; box-shadow: -5px 0 15px rgba(0,0,0,0.1); }
+            .nav-links.active { right: 0; }
+            .timeline-container::after { left: 31px; }
+            .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .timeline-item::after { left: 21px; }
+            .timeline-item.right { left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">My<span>Log</span>.</div>
+        <div class="menu-toggle" id="mobile-menu"><i class="fas fa-bars"></i></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#home">홈</a></li>
+                <li><a href="#timeline">타임라인</a></li>
+                <li><a href="#gallery">갤러리</a></li>
+                <li><a href="#projects">프로젝트</a></li>
+                <li><a href="#bucketlist">버킷리스트</a></li>
+                <li><a href="#contact">컨택트</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home">
+        <div class="hero-content">
+            <img src="https://placehold.co/200x200?text=Profile+Image" alt="프로필 사진" class="profile-img">
+            
+            <h1>안녕하세요!<br>즐거움을 기록하는<br><span style="color: var(--accent-yellow);">김정윤</span> 입니다.</h1>
+            
+            <p>지난 3년간의 성장 기록을 확인해보세요.</p>
+            
+            <a href="#contact" class="btn">저에게 연락하기</a>
+        </div>
+    </section>
+
+    <section id="timeline">
+        <h2 class="section-title">My 3 Years Journey</h2>
+        <div class="timeline-container">
+            
+            <div class="timeline-item left scroll-animate">
+                <div class="timeline-content">
+                    <span class="date">YYYY. MM (날짜 입력)</span>
+                    <h3>이벤트 제목을 입력하세요</h3>
+                    <p>여기에 해당 기간에 있었던 주요 사건이나 설명을 작성하시면 됩니다.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item right scroll-animate">
+                <div class="timeline-content">
+                    <span class="date">YYYY. MM (날짜 입력)</span>
+                    <h3>이벤트 제목을 입력하세요</h3>
+                    <p>여기에 내용을 입력하세요.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item left scroll-animate">
+                <div class="timeline-content">
+                    <span class="date">YYYY. MM (날짜 입력)</span>
+                    <h3>이벤트 제목을 입력하세요</h3>
+                    <p>여기에 내용을 입력하세요.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item right scroll-animate">
+                <div class="timeline-content">
+                    <span class="date">YYYY. MM (날짜 입력)</span>
+                    <h3>이벤트 제목을 입력하세요</h3>
+                    <p>여기에 내용을 입력하세요.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2 class="section-title">Memories</h2>
+        
+        <div class="gallery-grid">
+            <div class="gallery-item scroll-animate">
+                <img src="https://placehold.co/400x400?text=Photo+1" alt="사진1">
+                <div class="gallery-overlay">
+                    <p>사진 설명을 입력하세요</p> </div>
+            </div>
+
+            <div class="gallery-item scroll-animate">
+                <img src="https://placehold.co/400x400?text=Photo+2" alt="사진2">
+                <div class="gallery-overlay">
+                    <p>사진 설명을 입력하세요</p>
+                </div>
+            </div>
+
+            <div class="gallery-item scroll-animate">
+                <img src="https://placehold.co/400x400?text=Photo+3" alt="사진3">
+                <div class="gallery-overlay">
+                    <p>사진 설명을 입력하세요</p>
+                </div>
+            </div>
+
+            <div class="gallery-item scroll-animate">
+                <img src="https://placehold.co/400x400?text=Photo+4" alt="사진4">
+                <div class="gallery-overlay">
+                    <p>사진 설명을 입력하세요</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" style="background-color: var(--pastel-blue);">
+        <h2 class="section-title">Projects</h2>
+        <div class="projects-grid">
+            
+            <div class="project-card scroll-animate">
+                <div class="project-header"><i class="fas fa-laptop-code"></i></div>
+                <div class="project-body">
+                    <span class="project-role">Role 입력 (예: 팀장)</span>
+                    <h3>프로젝트 제목 1</h3>
+                    <p>여기에 프로젝트에 대한 설명을 직접 작성해 주세요.</p>
+                </div>
+            </div>
+
+            <div class="project-card scroll-animate">
+                <div class="project-header" style="background-color: var(--pastel-pink);"><i class="fas fa-pencil-alt"></i></div>
+                <div class="project-body">
+                    <span class="project-role">Role 입력</span>
+                    <h3>프로젝트 제목 2</h3>
+                    <p>여기에 프로젝트에 대한 설명을 직접 작성해 주세요.</p>
+                </div>
+            </div>
+
+            <div class="project-card scroll-animate">
+                <div class="project-header" style="background-color: var(--pastel-purple);"><i class="fas fa-chart-line"></i></div>
+                <div class="project-body">
+                    <span class="project-role">Role 입력</span>
+                    <h3>프로젝트 제목 3</h3>
+                    <p>여기에 프로젝트에 대한 설명을 직접 작성해 주세요.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="bucketlist">
+        <h2 class="section-title">My Bucket List</h2>
+        <div class="bucket-container">
+            
+            <div class="bucket-item achieved scroll-animate">
+                <i class="fas fa-check-circle bucket-icon"></i>
+                <div>
+                    <h4>달성한 목표 입력</h4> <small>달성 날짜 또는 설명</small>
+                </div>
+            </div>
+
+            <div class="bucket-item scroll-animate">
+                <i class="far fa-circle bucket-icon"></i>
+                <div>
+                    <h4>앞으로 이룰 목표 입력</h4> <small>진행 중...</small>
+                </div>
+            </div>
+
+            <div class="bucket-item scroll-animate">
+                <i class="far fa-circle bucket-icon"></i>
+                <div>
+                    <h4>앞으로 이룰 목표 입력</h4> <small>언젠가 꼭!</small>
+                </div>
+            </div>
+
+            <div class="bucket-item scroll-animate">
+                <i class="far fa-circle bucket-icon"></i>
+                <div>
+                    <h4>앞으로 이룰 목표 입력</h4> <small>계획 중</small>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    
+    <section id="mbti" style="text-align:center; background-color: var(--pastel-pink); border-radius: 20px; padding: 50px; margin-top:50px;">
+        <h3>My MBTI is <span style="color:#E91E63; font-weight:800;">MBTI입력</span></h3>
+        <p>여기에 당신의 성격 유형에 대한 간단한 설명을 적어주세요.</p>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Contact Me</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Let's Connect!</h3>
+                <p>연락을 기다립니다.</p>
+                <br>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>your_email@example.com</span> </div>
+                <div class="contact-item">
+                    <i class="fab fa-instagram"></i>
+                    <span>@instagram_id</span> </div>
+            </div>
+            <div class="contact-form">
+                <form onsubmit="event.preventDefault(); alert('메시지가 전송되었습니다!');">
+                    <input type="text" placeholder="이름" required>
+                    <input type="email" placeholder="이메일" required>
+                    <textarea rows="5" placeholder="메시지를 입력해주세요" required></textarea>
+                    <button type="submit" class="btn">전송하기</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Kim Jeong Yoon. All rights reserved.</p>
+    </footer>
+
+    <div class="modal" id="imgModal">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="modalImg">
+        <div class="modal-caption" id="caption" style="color:white; margin-top:10px;"></div>
+    </div>
+
+    <script>
+        // 모바일 메뉴
+        const mobileMenuBtn = document.getElementById('mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+        mobileMenuBtn.addEventListener('click', () => navLinks.classList.toggle('active'));
+        document.querySelectorAll('.nav-links a').forEach(l => l.addEventListener('click', () => navLinks.classList.remove('active')));
+
+        // 스크롤 애니메이션
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.scroll-animate').forEach(el => observer.observe(el));
+
+        // 이미지 모달
+        const modal = document.getElementById('imgModal');
+        const modalImg = document.getElementById('modalImg');
+        const captionText = document.getElementById('caption');
+        
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', function() {
+                modal.style.display = "flex";
+                modalImg.src = this.querySelector('img').src;
+                captionText.innerText = this.querySelector('.gallery-overlay p').innerText;
+            });
+        });
+
+        document.querySelector('.close-modal').addEventListener('click', () => modal.style.display = "none");
+        modal.addEventListener('click', (e) => { if(e.target === modal) modal.style.display = "none"; });
+    </script>
+</body>
+</html>
